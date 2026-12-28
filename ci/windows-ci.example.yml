@@ -1,0 +1,21 @@
+name: Windows .NET 8
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet build src/GemmaDesk.App/GemmaDesk.App.csproj -c Release
+      - run: dotnet run --project tests/GemmaDesk.Tests/GemmaDesk.Tests.csproj -c Release
+      - run: dotnet publish src/GemmaDesk.App/GemmaDesk.App.csproj -c Release -o artifacts/GemmaDesk-win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GemmaDesk-Windows-net8
+          path: artifacts/GemmaDesk-win/
